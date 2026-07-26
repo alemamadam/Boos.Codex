@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-parchment-100 font-body antialiased;
+    background-color: #0a0908;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(184, 146, 63, 0.05), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 110%, rgba(122, 31, 31, 0.04), transparent 65%),
+      linear-gradient(180deg, #0c0a08 0%, #0a0908 50%, #0f0d0b 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::selection {
+    @apply bg-bronze-700/40 text-parchment-50;
+  }
+}
+
+@layer components {
+  .rune-divider {
+    @apply relative flex items-center justify-center;
+  }
+  .rune-divider::before,
+  .rune-divider::after {
+    content: '';
+    @apply h-px flex-1;
+    background: linear-gradient(90deg, transparent, rgba(184, 146, 63, 0.4), transparent);
+  }
+  .rune-divider > * {
+    @apply mx-4 text-bronze-500;
+  }
+
+  .gothic-card {
+    @apply relative bg-ink-850/80 border border-bronze-700/30;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(201, 181, 133, 0.015) 0px,
+      rgba(201, 181, 133, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(184, 146, 63, 0.08),
+      0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .gothic-card-hover {
+    @apply transition-all duration-300 hover:border-bronze-500/60 hover:bg-ink-800/90;
+  }
+
+  .ornate-corners {
+    position: relative;
+  }
+  .ornate-corners::before,
+  .ornate-corners::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(184, 146, 63, 0.5);
+    pointer-events: none;
+  }
+  .ornate-corners::before {
+    top: 6px;
+    left: 6px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .ornate-corners::after {
+    bottom: 6px;
+    right: 6px;
+    border-left: none;
+    border-top: none;
+  }
+
+  .search-rune-glow {
+    box-shadow:
+      0 0 0 1px rgba(184, 146, 63, 0.3),
+      0 0 24px rgba(184, 146, 63, 0.12),
+      inset 0 1px 0 rgba(245, 236, 215, 0.05);
+  }
+
+  .sigil-ring {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(184, 146, 63, 0.25) 60deg,
+      transparent 120deg,
+      rgba(184, 146, 63, 0.15) 180deg,
+      transparent 240deg,
+      rgba(184, 146, 63, 0.25) 300deg,
+      transparent 360deg
+    );
+  }
+}
+
+@layer utilities {
+  .text-glow-bronze {
+    text-shadow: 0 0 12px rgba(184, 146, 63, 0.35);
+  }
+  .text-glow-soft {
+    text-shadow: 0 0 20px rgba(245, 236, 215, 0.15);
+  }
+
+  .ember {
+    position: absolute;
+    bottom: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(216, 138, 60, 0.9) 0%, rgba(168, 51, 32, 0.5) 50%, transparent 70%);
+    box-shadow: 0 0 4px rgba(216, 138, 60, 0.6);
+    opacity: 0;
+    animation-name: emberRise;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes emberRise {
+    0% {
+      transform: translateY(0) translateX(0) scale(0.6);
+      opacity: 0;
+    }
+    10% {
+      opacity: var(--ember-opacity, 0.3);
+    }
+    50% {
+      transform: translateY(-50vh) translateX(var(--drift, 0px)) scale(1);
+    }
+    90% {
+      opacity: calc(var(--ember-opacity, 0.3) * 0.4);
+    }
+    100% {
+      transform: translateY(-105vh) translateX(calc(var(--drift, 0px) * 1.5)) scale(0.4);
+      opacity: 0;
+    }
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(184, 146, 63, 0.3);
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(184, 146, 63, 0.5);
+  }
+}
