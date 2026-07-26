@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { HomeScreen } from '@/components/HomeScreen';
 import { BossDetail } from '@/components/BossDetail';
 import { AmbientBackground } from '@/components/AmbientBackground';
@@ -37,6 +38,7 @@ function App() {
         <div className="relative z-10">
           <BossDetail slug={route.slug} onBack={goHome} />
         </div>
+        <Analytics />
       </>
     );
   }
@@ -51,6 +53,7 @@ function App() {
           gameFilter={gameFilter}
         />
       </div>
+      <Analytics />
     </>
   );
 }
